@@ -1,0 +1,11 @@
+{
+  "id": "ModernUiTweaks",
+  "name": "Modern UI Tweaks",
+  "author": "zaldivar108",
+  "version": "1.0.0",
+  "description": "Add-on for Modern UI: move the minimap anywhere, use its hotkey as an on/off switch, and show the game's own GPS map with trails instead of the 3D map.",
+  "loaderVersion": "0.8.6",
+  "platform": "Client",
+  "type": "Mod",
+  "dependencies": ["Minimap"]
+}
