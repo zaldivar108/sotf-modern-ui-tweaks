@@ -10,7 +10,7 @@ using UnityEngine;
 namespace ModernUiTweaks;
 
 /// <summary>
-/// Changes Modern UI (Minimap.dll) in memory: minimap position, hotkey as an on/off switch, and the game's own map.
+/// Changes Modern UI (Minimap.dll) in memory: minimap position, hotkey as an on/off switch, the game's own map, and no co-op map sharing.
 /// Minimap.dll itself is not modified. Undo: delete ModernUiTweaks.dll and the ModernUiTweaks folder from Mods.
 /// </summary>
 public class ModernUiTweaksMod : SonsMod
@@ -39,6 +39,38 @@ public class ModernUiTweaksMod : SonsMod
         {
             HarmonyInstance.UnpatchSelf();
             RLog.Error($"[ModernUiTweaks] Modern UI has changed, so the tweaks are off: {ex}");
+        }
+
+        BlockSharedMap();
+        BlockHealthBars();
+    }
+
+    // Separate from the other tweaks, so a failure there does not turn the sharing back on.
+    private void BlockSharedMap()
+    {
+        try
+        {
+            SharedMap.Block(HarmonyInstance, () => Config.ShareMap.Value);
+            RLog.Msg($"[ModernUiTweaks] Modern UI's co-op map sharing is {(Config.ShareMap.Value ? "on" : "off")}.");
+        }
+        catch (Exception ex)
+        {
+            RLog.Error($"[ModernUiTweaks] Modern UI's co-op map sharing could not be turned off: {ex}");
+        }
+    }
+
+    private void BlockHealthBars()
+    {
+        try
+        {
+            if (HealthBarsLink.Block(HarmonyInstance, () => Config.ShareHealthBars.Value))
+            {
+                RLog.Msg($"[ModernUiTweaks] Enemy Health Bars' messages as a guest are {(Config.ShareHealthBars.Value ? "on" : "off")}.");
+            }
+        }
+        catch (Exception ex)
+        {
+            RLog.Error($"[ModernUiTweaks] Enemy Health Bars' messages could not be turned off: {ex}");
         }
     }
 

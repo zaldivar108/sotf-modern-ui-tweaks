@@ -1,6 +1,6 @@
 # Modern UI Tweaks
 
-A mod for Sons of the Forest. An add-on for Modern UI. Put the minimap anywhere on the screen, use its hotkey as an on/off switch, and show the game's own GPS map with trails instead of the 3D map.
+A mod for Sons of the Forest. An add-on for Modern UI. Put the minimap anywhere on the screen, use its hotkey as an on/off switch, and show the game's own GPS map with trails instead of the 3D map. It also turns off Modern UI's co-op map sharing.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ A mod for Sons of the Forest. An add-on for Modern UI. Put the minimap anywhere 
 2. Extract `Redloader.zip` into the game folder, so that `_Redloader` is next to `SonsOfTheForest.exe`.
 3. Start the game once, then close it. The first start can take several minutes.
 4. Install the other mods listed under Requirements.
-5. Download `ModernUiTweaks-1.0.0.zip` from [Releases](https://github.com/zaldivar108/sotf-modern-ui-tweaks/releases/latest) and extract it into the game folder. You should then have `Mods\ModernUiTweaks.dll` and `Mods\ModernUiTweaks\manifest.json`.
+5. Download `ModernUiTweaks-1.2.0.zip` from [Releases](https://github.com/zaldivar108/sotf-modern-ui-tweaks/releases/latest) and extract it into the game folder. You should then have `Mods\ModernUiTweaks.dll` and `Mods\ModernUiTweaks\manifest.json`.
 6. Start the game. The mod is listed in the Mods menu.
 
 ## Install on Linux and Steam Deck (Proton)
@@ -36,7 +36,7 @@ Close the game, then delete `Mods\ModernUiTweaks.dll` and the `Mods\ModernUiTwea
 ## Client-side or co-op
 
 - **Type:** client-side. It only changes what your own screen shows.
-- **Co-op:** not tested. The mod sends nothing to other players. Modern UI's own shared map needs the same Modern UI version for everyone, and this add-on leaves that version as it is.
+- **Co-op:** tried once as a guest on a public server with 1.2.0. The mod sends nothing to other players. Since 1.1.0 it also stops Modern UI's own messages: explored map, waypoints and markers are not sent or received. Servers without the mod loader do not know these messages. Turn `share_map` on to get the shared map back. Since 1.2.0 it does the same for the messages Enemy Health Bars sends when you are a guest, if that mod is installed (`share_health_bars`).
 - On someone else's server, ask the owner before you use mods.
 
 ## Compatibility
@@ -61,6 +61,8 @@ Open the mod's page in the in-game Mods menu, or edit `UserData\ModernUiTweaks.c
 - `position_x`, `position_y`: 0 to 100. 0 and 0 is the bottom left corner.
 - `game_map`: on by default. Off gives Modern UI's 3D map.
 - `range`: 75 to 600 metres, default 200.
+- `share_map`: off by default. On lets Modern UI share explored map, waypoints and markers in co-op. Join again after a change.
+- `share_health_bars`: off by default. Off means no enemy health bars when you join someone else's game. Single player and hosting are not affected.
 
 ## Good to know
 
@@ -69,7 +71,7 @@ Open the mod's page in the in-game Mods menu, or edit `UserData\ModernUiTweaks.c
 
 ## Test status
 
-Version 1.0.0, tested on Windows 11. Tested in game.
+Version 1.0.0 was tested in game on Windows 11. The co-op blocks in 1.1.0 and 1.2.0 were tested against Modern UI 2.1.0 and Enemy Health Bars 1.0.1. With 1.2.0, one session as a guest on a public server lasted about 49 minutes, where the join before it dropped within seconds. That was one session on a different lobby, so it does not prove the cause.
 
 ## Credits
 

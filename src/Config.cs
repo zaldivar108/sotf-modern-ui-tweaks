@@ -12,6 +12,8 @@ public static class Config
     public static ConfigEntry<float> PositionY { get; private set; } = null!;
     public static ConfigEntry<bool> GameMap { get; private set; } = null!;
     public static ConfigEntry<float> Range { get; private set; } = null!;
+    public static ConfigEntry<bool> ShareMap { get; private set; } = null!;
+    public static ConfigEntry<bool> ShareHealthBars { get; private set; } = null!;
 
     public static void Init(Action onMapChanged)
     {
@@ -25,6 +27,10 @@ public static class Config
         Range = Category.CreateEntry("range", DefaultRange, "Minimap range",
             "Metres from you to the top of the minimap, with the game's map. Lower is closer. It widens when you move fast.");
         Range.SetRange(75f, 600f);
+        ShareMap = Category.CreateEntry("share_map", false, "Share the map in co-op",
+            "Off: Modern UI sends and receives nothing in co-op. On: it shares explored map, waypoints and markers, which can disconnect you from servers without the mod. Join again after a change.");
+        ShareHealthBars = Category.CreateEntry("share_health_bars", false, "Enemy Health Bars as a guest",
+            "Off: Enemy Health Bars sends nothing to the server when you join someone, so you see no health bars there. On: it asks the host for enemy health, which can disconnect you from servers without the mod.");
 
         GameMap.OnValueChanged.Subscribe((_, _) => onMapChanged());
         Range.OnValueChanged.Subscribe((_, _) => onMapChanged());
